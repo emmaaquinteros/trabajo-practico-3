@@ -1,0 +1,25 @@
+// _mixin.scss
+// Mixin para botones
+@mixin boton($bg-color, $text-color) {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: $bg-color;
+    color: $text-color;
+    text-decoration: none;
+    border-radius: $radio-borde;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    border: none;
+    cursor: pointer;
+
+    &:hover { // Nesting
+        background-color: lighten($bg-color, 10%);
+    }
+}
+
+// Mixin para Responsive (Desktop)
+@mixin desktop {
+    @media (min-width: 992px) {
+        @content;
+    }
+}

@@ -1,0 +1,152 @@
+// style.scss
+// 1. IMPORTS
+@import 'utilities/variables';
+@import 'utilities/mixin';
+@import 'base/reset';
+
+// 2. HEADER (Bootstrap Navbar Personalizado)
+header {
+    background-color: $color-blanco;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    position: sticky; 
+    top: 0;
+    z-index: 100;
+
+    .navbar-brand {
+        font-weight: bold;
+        color: $color-primario !important;
+        font-size: 1.5rem;
+    }
+
+    .nav-link {
+        color: $color-secundario !important;
+        &:hover { color: $color-primario !important; }
+        &.active { font-weight: bold; color: $color-primario !important; }
+    }
+}
+
+// 3. HERO SECTION
+.hero {
+    background-color: $color-primario; 
+    background: linear-gradient(rgba($color-primario, 0.9), rgba($color-secundario, 0.8)), url('../img/fondo.jpg');
+    background-size: cover;
+    background-position: center;
+    color: $color-blanco;
+    padding: 80px 20px;
+    text-align: center;
+    margin-bottom: 40px;
+
+    &__titulo {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+        
+        @include desktop { font-size: 3.5rem; } // Mixin Responsive
+    }
+
+    &__texto {
+        font-size: 1.2rem;
+        max-width: 700px;
+        margin: 0 auto 30px auto;
+        opacity: 0.9;
+    }
+
+    &__boton {
+        @include boton($color-blanco, $color-primario); // Mixin Botón
+    }
+}
+
+// 4. OBJETO EXTENDIBLE (Para tarjetas)
+%tarjeta-base {
+    background-color: $color-blanco;
+    padding: 30px;
+    border-radius: $radio-borde;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+    height: 100%;
+
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+    }
+}
+
+// 5. SECCIÓN SERVICIOS (Grid)
+.servicios {
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+
+    &__grid {
+        display: grid;
+        gap: 30px;
+        
+        @include desktop {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    &__item {
+        @extend %tarjeta-base; // EXTEND
+        text-align: center;
+
+        h3 { color: $color-primario; margin-bottom: 15px; }
+        .icono { font-size: 3rem; display: block; margin-bottom: 10px; }
+    }
+}
+
+// 6. SECCIÓN CONTACTO (Flexbox)
+.contacto {
+    padding: 40px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+
+    &__contenedor {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+        background-color: $color-blanco;
+        padding: 40px;
+        border-radius: $radio-borde;
+
+        @include desktop { flex-direction: row; }
+    }
+
+    &__info {
+        flex: 1;
+        border-right: 1px solid $color-terciario;
+        padding-right: 20px;
+        
+        h2 { color: $color-primario; margin-bottom: 20px; }
+        li { margin-bottom: 15px; font-size: 1.1rem; }
+    }
+
+    &__form {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+
+        input, textarea {
+            padding: 12px;
+            border: 1px solid $color-terciario;
+            border-radius: 5px;
+            font-family: $font-principal;
+        }
+
+        button {
+            @include boton($color-primario, $color-blanco);
+            width: 100%;
+        }
+    }
+}
+
+// 7. FOOTER
+footer {
+    margin-top: auto; // Empuja al final
+    background-color: $color-primario;
+    color: $color-terciario;
+    text-align: center;
+    padding: 20px;
+
+    p { font-size: 0.9rem; }
+}
