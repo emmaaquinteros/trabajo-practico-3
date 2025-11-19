@@ -28,7 +28,7 @@ header {
 // 3. HERO SECTION
 .hero {
     background-color: $color-primario; 
-    background: linear-gradient(rgba($color-primario, 0.9), rgba($color-secundario, 0.8)), url('../img/fondo.jpg');
+    background: linear-gradient(rgba($color-primario, 0.9), rgba($color-secundario, 0.8)), url('../img/hero-bg.jpg');
     background-size: cover;
     background-position: center;
     color: $color-blanco;
@@ -89,9 +89,51 @@ header {
         @extend %tarjeta-base; // EXTEND
         text-align: center;
 
+        /* Imagen superior de la tarjeta */
+        img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: $radio-borde  $radio-borde 0 0;
+            display: block;
+            margin-bottom: 12px;
+        }
+
         h3 { color: $color-primario; margin-bottom: 15px; }
         .icono { font-size: 3rem; display: block; margin-bottom: 10px; }
     }
+}
+
+/* 8. SECCIÓN NOSOTROS */
+.nosotros {
+    padding: 40px 20px;
+    .nosotros__contenedor {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+
+        @include desktop {
+            flex-direction: row;
+            align-items: center;
+        }
+
+        .nosotros__imagen {
+            flex: 1;
+            img { width: 100%; border-radius: $radio-borde; display: block; }
+        }
+
+        .nosotros__texto {
+            flex: 1;
+            h2 { color: $color-primario; margin-bottom: 10px; }
+        }
+    }
+}
+
+/* Estilos para el mapa en contacto */
+.contacto {
+    .mapa img { width: 100%; border-radius: $radio-borde; border: 1px solid $color-terciario; display: block; }
 }
 
 // 6. SECCIÓN CONTACTO (Flexbox)

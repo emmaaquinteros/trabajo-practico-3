@@ -1,3 +1,4 @@
+@charset "UTF-8";
 * {
   margin: 0;
   padding: 0;
@@ -53,7 +54,7 @@ header .nav-link.active {
 
 .hero {
   background-color: #3E2723;
-  background: linear-gradient(rgba(62, 39, 35, 0.9), rgba(109, 76, 65, 0.8)), url("../img/fondo.jpg");
+  background: linear-gradient(rgba(62, 39, 35, 0.9), rgba(109, 76, 65, 0.8)), url("../img/hero-bg.jpg");
   background-size: cover;
   background-position: center;
   color: #FFFFFF;
@@ -121,6 +122,15 @@ header .nav-link.active {
 }
 .servicios__item {
   text-align: center;
+  /* Imagen superior de la tarjeta */
+}
+.servicios__item img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px 8px 0 0;
+  display: block;
+  margin-bottom: 12px;
 }
 .servicios__item h3 {
   color: #3E2723;
@@ -130,6 +140,47 @@ header .nav-link.active {
   font-size: 3rem;
   display: block;
   margin-bottom: 10px;
+}
+
+/* 8. SECCIÓN NOSOTROS */
+.nosotros {
+  padding: 40px 20px;
+}
+.nosotros .nosotros__contenedor {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+@media (min-width: 992px) {
+  .nosotros .nosotros__contenedor {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+.nosotros .nosotros__contenedor .nosotros__imagen {
+  flex: 1;
+}
+.nosotros .nosotros__contenedor .nosotros__imagen img {
+  width: 100%;
+  border-radius: 8px;
+  display: block;
+}
+.nosotros .nosotros__contenedor .nosotros__texto {
+  flex: 1;
+}
+.nosotros .nosotros__contenedor .nosotros__texto h2 {
+  color: #3E2723;
+  margin-bottom: 10px;
+}
+
+/* Estilos para el mapa en contacto */
+.contacto .mapa img {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid #D7CCC8;
+  display: block;
 }
 
 .contacto {
